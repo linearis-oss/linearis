@@ -112,8 +112,8 @@ All services import typed `DocumentNode` and result types from codegen output, s
 
 All benchmarks performed against the real Linear API:
 
-| Operation         | Before (SDK) | After (GraphQL) | Improvement     |
-| ----------------- | ------------ | --------------- | --------------- |
+| Operation         | Before (SDK) | After (GraphQL)  | Improvement |
+| ----------------- | ------------ | ---------------- | ----------- |
 | Single issue read | ~10+ seconds | ~0.9-1.1 seconds | 90%+ faster |
 | List 10 issues    | ~30+ seconds | ~0.9 seconds     | 95%+ faster |
 | Create issue      | ~2-3 seconds | ~1.1 seconds     | 50%+ faster |

@@ -103,54 +103,54 @@ npm run test:commands   # Run command coverage analysis
 
 ## Scripts Reference
 
-| Script | Command | Purpose |
-|---|---|---|
-| `build` | `tsc && chmod +x dist/main.js` | Compile TypeScript and make entry point executable |
-| `clean` | `rm -rf dist/` | Remove compiled output |
-| `start` | `tsx src/main.ts` | Run in development mode |
-| `test` | `vitest run` | Run test suite once |
-| `test:watch` | `vitest` | Run tests in watch mode |
-| `test:ui` | `vitest --ui` | Open Vitest browser UI |
-| `test:coverage` | `vitest run --coverage` | Run tests with coverage |
-| `test:commands` | `tsx tests/command-coverage.ts` | Check command test coverage |
-| `generate` | `graphql-codegen --config codegen.config.ts` | Generate TypeScript types from GraphQL |
-| `generate:usage` | `tsx src/main.ts usage --all > USAGE.md` | Generate token-optimized usage documentation |
-| `prebuild` | `npm run generate && npm run generate:usage` | Auto-run codegen and usage generation before build |
-| `prestart` | `npm run generate` | Auto-run codegen before `npm start` |
-| `postinstall` | `npm run generate` | Auto-run codegen after `npm install` |
-| `prepublishOnly` | `npm run build && npm run test && test -x dist/main.js` | Validate before publish |
+| Script           | Command                                                 | Purpose                                            |
+| ---------------- | ------------------------------------------------------- | -------------------------------------------------- |
+| `build`          | `tsc && chmod +x dist/main.js`                          | Compile TypeScript and make entry point executable |
+| `clean`          | `rm -rf dist/`                                          | Remove compiled output                             |
+| `start`          | `tsx src/main.ts`                                       | Run in development mode                            |
+| `test`           | `vitest run`                                            | Run test suite once                                |
+| `test:watch`     | `vitest`                                                | Run tests in watch mode                            |
+| `test:ui`        | `vitest --ui`                                           | Open Vitest browser UI                             |
+| `test:coverage`  | `vitest run --coverage`                                 | Run tests with coverage                            |
+| `test:commands`  | `tsx tests/command-coverage.ts`                         | Check command test coverage                        |
+| `generate`       | `graphql-codegen --config codegen.config.ts`            | Generate TypeScript types from GraphQL             |
+| `generate:usage` | `tsx src/main.ts usage --all > USAGE.md`                | Generate token-optimized usage documentation       |
+| `prebuild`       | `npm run generate && npm run generate:usage`            | Auto-run codegen and usage generation before build |
+| `prestart`       | `npm run generate`                                      | Auto-run codegen before `npm start`                |
+| `postinstall`    | `npm run generate`                                      | Auto-run codegen after `npm install`               |
+| `prepublishOnly` | `npm run build && npm run test && test -x dist/main.js` | Validate before publish                            |
 
 ## Configuration Files
 
-| File | Purpose |
-|---|---|
-| `package.json` | Project metadata, scripts, and dependencies |
-| `tsconfig.json` | TypeScript compiler options (ES2022 target, ESNext modules, strict mode, output to `dist/`) |
-| `codegen.config.ts` | GraphQL Code Generator configuration (Linear API schema, client preset) |
-| `vitest.config.ts` | Vitest test runner and coverage settings |
+| File                | Purpose                                                                                     |
+| ------------------- | ------------------------------------------------------------------------------------------- |
+| `package.json`      | Project metadata, scripts, and dependencies                                                 |
+| `tsconfig.json`     | TypeScript compiler options (ES2022 target, ESNext modules, strict mode, output to `dist/`) |
+| `codegen.config.ts` | GraphQL Code Generator configuration (Linear API schema, client preset)                     |
+| `vitest.config.ts`  | Vitest test runner and coverage settings                                                    |
 
 ## Dependencies
 
 ### Runtime
 
-| Package | Version | Purpose |
-|---|---|---|
-| `commander` | 14.0.3 | CLI argument parsing |
-| `graphql` | 16.12.0 | GraphQL document parsing/types for the typed client |
-| `node-emoji` | 2.2.0 | Emoji shortcode handling |
+| Package      | Version | Purpose                                             |
+| ------------ | ------- | --------------------------------------------------- |
+| `commander`  | 14.0.3  | CLI argument parsing                                |
+| `graphql`    | 16.12.0 | GraphQL document parsing/types for the typed client |
+| `node-emoji` | 2.2.0   | Emoji shortcode handling                            |
 
 ### Development
 
-| Package | Version | Purpose |
-|---|---|---|
-| `@graphql-codegen/cli` | ^6.1.1 | GraphQL code generation CLI |
-| `@graphql-codegen/client-preset` | ^5.2.2 | Typed document node generation |
-| `@types/node` | ^22.0.0 | Node.js type definitions |
-| `@vitest/coverage-v8` | ^2.1.8 | V8-based code coverage |
-| `@vitest/ui` | ^2.1.8 | Browser-based test UI |
-| `tsx` | ^4.20.5 | TypeScript execution for development |
-| `typescript` | ^5.0.0 | TypeScript compiler |
-| `vitest` | ^2.1.8 | Test runner |
+| Package                          | Version | Purpose                              |
+| -------------------------------- | ------- | ------------------------------------ |
+| `@graphql-codegen/cli`           | ^6.1.1  | GraphQL code generation CLI          |
+| `@graphql-codegen/client-preset` | ^5.2.2  | Typed document node generation       |
+| `@types/node`                    | ^22.0.0 | Node.js type definitions             |
+| `@vitest/coverage-v8`            | ^2.1.8  | V8-based code coverage               |
+| `@vitest/ui`                     | ^2.1.8  | Browser-based test UI                |
+| `tsx`                            | ^4.20.5 | TypeScript execution for development |
+| `typescript`                     | ^5.0.0  | TypeScript compiler                  |
+| `vitest`                         | ^2.1.8  | Test runner                          |
 
 ## TypeScript Configuration
 

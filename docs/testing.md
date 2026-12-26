@@ -120,7 +120,11 @@ import type { GraphQLClient } from "../../../src/client/graphql-client.js";
 import { resolveTeamId } from "../../../src/resolvers/team-resolver.js";
 
 // Queue one `{ teams: { nodes } }` response per expected request.
-function mockGqlClient(...results: Array<{ nodes: Array<{ id: string; key?: string; name?: string }> }>) {
+function mockGqlClient(
+  ...results: Array<{
+    nodes: Array<{ id: string; key?: string; name?: string }>;
+  }>
+) {
   const request = vi.fn();
   for (const teams of results) request.mockResolvedValueOnce({ teams });
   return { request } as unknown as GraphQLClient;
@@ -129,7 +133,10 @@ function mockGqlClient(...results: Array<{ nodes: Array<{ id: string; key?: stri
 describe("resolveTeamId", () => {
   it("should return UUID as-is without querying", async () => {
     const client = mockGqlClient();
-    const result = await resolveTeamId(client, "550e8400-e29b-41d4-a716-446655440000");
+    const result = await resolveTeamId(
+      client,
+      "550e8400-e29b-41d4-a716-446655440000",
+    );
     expect(result).toBe("550e8400-e29b-41d4-a716-446655440000");
     expect(client.request).not.toHaveBeenCalled();
   });
@@ -213,9 +220,13 @@ To enable integration tests in CI, add `LINEAR_API_TOKEN` under Repository Setti
 **Tests time out** -- Integration tests default to a 30-second timeout. Check your network connection and API token validity. You can increase the timeout for a specific test:
 
 ```typescript
-it("slow operation", async () => {
-  // ...
-}, { timeout: 60000 });
+it(
+  "slow operation",
+  async () => {
+    // ...
+  },
+  { timeout: 60000 },
+);
 ```
 
 **Type errors in test imports** -- Use `.js` extensions in import paths, matching the ES module convention used throughout the project.

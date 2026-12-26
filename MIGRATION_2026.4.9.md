@@ -19,13 +19,13 @@ The old `comments` commands still work — they now route through the discussion
 
 ## Command mapping
 
-| Deprecated (`comments`) | Preferred (`issues`) |
-|---|---|
-| `linearis comments create <issue> --body <text>` | `linearis issues discuss <issue> --body <text>` |
-| `linearis comments list <issue>` | `linearis issues discussions <issue>` |
-| `linearis comments reply <thread> --body <text>` | `linearis issues reply <thread> --body <text>` |
-| `linearis comments edit <reply> --body <text>` | `linearis issues edit-reply <reply> --body <text>` |
-| `linearis comments delete <reply>` | `linearis issues delete-reply <reply>` |
+| Deprecated (`comments`)                          | Preferred (`issues`)                               |
+| ------------------------------------------------ | -------------------------------------------------- |
+| `linearis comments create <issue> --body <text>` | `linearis issues discuss <issue> --body <text>`    |
+| `linearis comments list <issue>`                 | `linearis issues discussions <issue>`              |
+| `linearis comments reply <thread> --body <text>` | `linearis issues reply <thread> --body <text>`     |
+| `linearis comments edit <reply> --body <text>`   | `linearis issues edit-reply <reply> --body <text>` |
+| `linearis comments delete <reply>`               | `linearis issues delete-reply <reply>`             |
 
 Projects and initiatives expose the equivalent discussion subcommands in their own domains — run `linearis projects usage` or `linearis initiatives usage` for the exact commands.
 

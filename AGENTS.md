@@ -46,13 +46,13 @@ CLI Input → Command → Resolver → Service → JSON Output
                         (UUID)   (data)
 ```
 
-| Layer | Directory | Client | Responsibility |
-|-----------|-----------------|---------------------|--------------------------------------|
-| Client | `src/client/` | — | Thin API wrappers, no logic |
-| Resolver | `src/resolvers/` | `GraphQLClient` | Human ID → UUID conversion |
-| Service | `src/services/` | `GraphQLClient` | Business logic, CRUD via GraphQL |
-| Command | `src/commands/` | `GraphQLClient` via `createContext()` | CLI orchestration only |
-| Common | `src/common/` | — | Shared types, errors, output, auth |
+| Layer    | Directory        | Client                                | Responsibility                     |
+| -------- | ---------------- | ------------------------------------- | ---------------------------------- |
+| Client   | `src/client/`    | —                                     | Thin API wrappers, no logic        |
+| Resolver | `src/resolvers/` | `GraphQLClient`                       | Human ID → UUID conversion         |
+| Service  | `src/services/`  | `GraphQLClient`                       | Business logic, CRUD via GraphQL   |
+| Command  | `src/commands/`  | `GraphQLClient` via `createContext()` | CLI orchestration only             |
+| Common   | `src/common/`    | —                                     | Shared types, errors, output, auth |
 
 ### Invariants (P0 — violations fail CI/review)
 
@@ -108,11 +108,11 @@ Need tests?
 
 Tests mirror `src/` structure under `tests/unit/`. Mock the dependency one layer down:
 
-| Test target | Mock | Example |
-|-------------|------|---------|
-| Resolver | `GraphQLClient` (mock `request`) | `{ request: vi.fn() } as unknown as GraphQLClient` |
-| Service | `GraphQLClient` (mock `request`) | `{ request: vi.fn() } as unknown as GraphQLClient` |
-| Common | No mocks (pure functions) | Direct import + assert |
+| Test target | Mock                             | Example                                            |
+| ----------- | -------------------------------- | -------------------------------------------------- |
+| Resolver    | `GraphQLClient` (mock `request`) | `{ request: vi.fn() } as unknown as GraphQLClient` |
+| Service     | `GraphQLClient` (mock `request`) | `{ request: vi.fn() } as unknown as GraphQLClient` |
+| Common      | No mocks (pure functions)        | Direct import + assert                             |
 
 **Coverage minimum**: happy path + primary error case per function.
 
