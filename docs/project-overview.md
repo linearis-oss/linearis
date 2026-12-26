@@ -8,13 +8,13 @@ All commands return JSON-formatted responses. Human-friendly identifiers (such a
 
 The codebase follows a five-layer architecture. Each layer has a specific responsibility and a strict client contract.
 
-| Layer | Directory | Responsibility | Client |
-|-------|-----------|---------------|--------|
-| Client | `src/client/` | Low-level API wrapper | -- |
-| Resolver | `src/resolvers/` | Human ID to UUID conversion | GraphQLClient |
-| Service | `src/services/` | Business logic and CRUD operations | GraphQLClient |
-| Command | `src/commands/` | CLI orchestration via Commander.js | GraphQLClient (via `createContext()`) |
-| Common | `src/common/` | Shared utilities, types, error handling | -- |
+| Layer    | Directory        | Responsibility                          | Client                                |
+| -------- | ---------------- | --------------------------------------- | ------------------------------------- |
+| Client   | `src/client/`    | Low-level API wrapper                   | --                                    |
+| Resolver | `src/resolvers/` | Human ID to UUID conversion             | GraphQLClient                         |
+| Service  | `src/services/`  | Business logic and CRUD operations      | GraphQLClient                         |
+| Command  | `src/commands/`  | CLI orchestration via Commander.js      | GraphQLClient (via `createContext()`) |
+| Common   | `src/common/`    | Shared utilities, types, error handling | --                                    |
 
 Data flows in one direction:
 
@@ -53,11 +53,11 @@ Token resolution order:
 
 ## Build and Development
 
-| Command | Description |
-|---------|-------------|
-| `npm start` | Run in development mode via tsx |
-| `npm run build` | Compile to `dist/` |
-| `npm test` | Run the test suite |
+| Command            | Description                                    |
+| ------------------ | ---------------------------------------------- |
+| `npm start`        | Run in development mode via tsx                |
+| `npm run build`    | Compile to `dist/`                             |
+| `npm test`         | Run the test suite                             |
 | `npm run generate` | Regenerate GraphQL types from `.graphql` files |
 
 The compiled binary is `dist/main.js`.

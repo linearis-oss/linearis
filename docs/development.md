@@ -37,13 +37,13 @@ CLI Input --> Command --> Resolver --> Service --> JSON Output
                         (ID lookup)   (data operations)
 ```
 
-| Layer | Directory | Client | Responsibility |
-|-------|-----------|--------|----------------|
-| Client | `src/client/` | -- | API client wrapper |
-| Resolver | `src/resolvers/` | `GraphQLClient` | Convert human IDs to UUIDs |
-| Service | `src/services/` | `GraphQLClient` | Business logic and CRUD |
-| Command | `src/commands/` | `GraphQLClient` (via `createContext()`) | CLI orchestration |
-| Common | `src/common/` | -- | Shared utilities and types |
+| Layer    | Directory        | Client                                  | Responsibility             |
+| -------- | ---------------- | --------------------------------------- | -------------------------- |
+| Client   | `src/client/`    | --                                      | API client wrapper         |
+| Resolver | `src/resolvers/` | `GraphQLClient`                         | Convert human IDs to UUIDs |
+| Service  | `src/services/`  | `GraphQLClient`                         | Business logic and CRUD    |
+| Command  | `src/commands/`  | `GraphQLClient` (via `createContext()`) | CLI orchestration          |
+| Common   | `src/common/`    | --                                      | Shared utilities and types |
 
 A single typed GraphQL client backs every layer: resolvers use lean filter-based lookup queries for ID resolution, while services use richer queries for data operations. Commands get the client through `createContext()` as `ctx.gql`.
 
@@ -87,14 +87,16 @@ export function setupIssuesCommands(program: Command): void {
   issues
     .command("create <title>")
     .option("--team <id>", "Team key, name, or UUID")
-    .action(handleCommand(async (title, options, command) => {
-      const ctx = await createContext(command.parent!.parent!.opts());
-      const teamId = options.team
-        ? await resolveTeamId(ctx.gql, options.team)
-        : undefined;
-      const result = await createIssue(ctx.gql, { title, teamId });
-      outputSuccess(result);
-    }));
+    .action(
+      handleCommand(async (title, options, command) => {
+        const ctx = await createContext(command.parent!.parent!.opts());
+        const teamId = options.team
+          ? await resolveTeamId(ctx.gql, options.team)
+          : undefined;
+        const result = await createIssue(ctx.gql, { title, teamId });
+        outputSuccess(result);
+      }),
+    );
 }
 ```
 
@@ -261,7 +263,12 @@ import { notFoundError, multipleMatchesError } from "../common/errors.js";
 throw notFoundError("Team", "ABC-123");
 
 // Ambiguous match
-throw multipleMatchesError("Cycle", "Sprint 1", ["id1", "id2"], "specify a team with --team");
+throw multipleMatchesError(
+  "Cycle",
+  "Sprint 1",
+  ["id1", "id2"],
+  "specify a team with --team",
+);
 
 // Invalid input
 throw invalidParameterError("priority", "must be between 0 and 4");
@@ -276,26 +283,26 @@ All command output is JSON:
 
 ```typescript
 // Success: written to stdout
-outputSuccess(data);   // JSON.stringify(data, null, 2)
+outputSuccess(data); // JSON.stringify(data, null, 2)
 
 // Error: written to stderr, exits with code 1
-outputError(error);    // { "error": "message" }
+outputError(error); // { "error": "message" }
 
 // Authentication error: written to stderr, exits with code 42
-outputAuthError(error);   // { "error": "AUTHENTICATION_REQUIRED", ... }
+outputAuthError(error); // { "error": "AUTHENTICATION_REQUIRED", ... }
 
 // Malformed invocation: written to stderr, exits with code 2
-outputUsageError(payload);  // { "error": "UNKNOWN_COMMAND", ... }
+outputUsageError(payload); // { "error": "UNKNOWN_COMMAND", ... }
 ```
 
 Exit codes:
 
-| Code | Constant | Meaning |
-|---|---|---|
-| `0` | — | Success |
-| `1` | — | Application error (`outputError`) |
-| `2` | `USAGE_ERROR_CODE` | Invalid invocation (`outputUsageError`) |
-| `42` | `AUTH_ERROR_CODE` | Authentication required (`outputAuthError`) |
+| Code | Constant           | Meaning                                     |
+| ---- | ------------------ | ------------------------------------------- |
+| `0`  | —                  | Success                                     |
+| `1`  | —                  | Application error (`outputError`)           |
+| `2`  | `USAGE_ERROR_CODE` | Invalid invocation (`outputUsageError`)     |
+| `42` | `AUTH_ERROR_CODE`  | Authentication required (`outputAuthError`) |
 
 `outputUsageError` is driven by `src/common/cli-errors.ts`, which classifies
 Commander parse failures. `interceptParseErrors(program)` installs a per-command
@@ -337,17 +344,17 @@ A typical feature addition touches four layers. Here is the sequence:
 
 ## Available Scripts
 
-| Script | Description |
-|--------|-------------|
-| `npm start` | Run in dev mode via tsx (also runs codegen) |
-| `npm run build` | Compile TypeScript to `dist/` |
-| `npm run clean` | Remove `dist/` |
-| `npm test` | Run tests with vitest |
-| `npm run test:watch` | Run tests in watch mode |
-| `npm run test:coverage` | Run tests with coverage |
-| `npm run test:commands` | Check command coverage |
-| `npm run generate` | Regenerate GraphQL types |
-| `npm run knip` | Detect dead code (unused files, exports, types, deps) |
+| Script                  | Description                                           |
+| ----------------------- | ----------------------------------------------------- |
+| `npm start`             | Run in dev mode via tsx (also runs codegen)           |
+| `npm run build`         | Compile TypeScript to `dist/`                         |
+| `npm run clean`         | Remove `dist/`                                        |
+| `npm test`              | Run tests with vitest                                 |
+| `npm run test:watch`    | Run tests in watch mode                               |
+| `npm run test:coverage` | Run tests with coverage                               |
+| `npm run test:commands` | Check command coverage                                |
+| `npm run generate`      | Regenerate GraphQL types                              |
+| `npm run knip`          | Detect dead code (unused files, exports, types, deps) |
 
 ## Dead-Code Checks (knip)
 

@@ -38,13 +38,13 @@ This runs `postinstall` to generate GraphQL types. You still need to run `npm ru
 
 ## Build Scripts
 
-| Command            | Description                                |
-| ------------------ | ------------------------------------------ |
-| `npm run generate` | Generate GraphQL types from schema         |
+| Command            | Description                                  |
+| ------------------ | -------------------------------------------- |
+| `npm run generate` | Generate GraphQL types from schema           |
 | `npm run build`    | Compile TypeScript and make entry executable |
-| `npm run clean`    | Remove `dist/` directory (`rm -rf dist/`)  |
-| `npm run start`    | Run in development mode via tsx             |
-| `npm test`         | Run test suite                             |
+| `npm run clean`    | Remove `dist/` directory (`rm -rf dist/`)    |
+| `npm run start`    | Run in development mode via tsx              |
+| `npm test`         | Run test suite                               |
 
 The build script runs `tsc && chmod +x dist/main.js`. The clean script uses `rm -rf dist/`.
 

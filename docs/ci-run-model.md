@@ -4,19 +4,19 @@ This document defines how pull request checks and release runs are wired togethe
 
 ## Workflow purpose
 
-| Workflow | Purpose |
-| --- | --- |
-| `ci.yml` | Runs required pull request checks used by branch protection/rulesets. |
-| `ci-post-merge.yml` | Runs post-merge sentinel validation on `main`/`next` pushes. |
+| Workflow            | Purpose                                                                                        |
+| ------------------- | ---------------------------------------------------------------------------------------------- |
+| `ci.yml`            | Runs required pull request checks used by branch protection/rulesets.                          |
+| `ci-post-merge.yml` | Runs post-merge sentinel validation on `main`/`next` pushes.                                   |
 | `release-check.yml` | Performs semantic-release on release branches after required checks have already passed in PR. |
 
 ## Trigger matrix
 
-| Event | Branch | `ci.yml` | `ci-post-merge.yml` | `release-check.yml` |
-| --- | --- | --- | --- | --- |
-| `pull_request` | `main`, `next` | ✅ required checks | ❌ | ❌ |
-| `push` | `main`, `next` | ❌ | ✅ post-merge sentinel | ✅ release run |
-| `workflow_dispatch` | selected ref (only `main`/`next` accepted by job validation) | ❌ | ❌ | ✅ manual release run (main/next only) |
+| Event               | Branch                                                       | `ci.yml`           | `ci-post-merge.yml`    | `release-check.yml`                    |
+| ------------------- | ------------------------------------------------------------ | ------------------ | ---------------------- | -------------------------------------- |
+| `pull_request`      | `main`, `next`                                               | ✅ required checks | ❌                     | ❌                                     |
+| `push`              | `main`, `next`                                               | ❌                 | ✅ post-merge sentinel | ✅ release run                         |
+| `workflow_dispatch` | selected ref (only `main`/`next` accepted by job validation) | ❌                 | ❌                     | ✅ manual release run (main/next only) |
 
 > **Constraint:** Although GitHub UI lets you choose any ref for `workflow_dispatch`, `release-check.yml` enforces `main` or `next` only and fails early for other refs.
 

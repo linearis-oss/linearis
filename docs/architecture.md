@@ -227,10 +227,10 @@ Linear API uses UUIDs internally, but users prefer human-readable identifiers. R
 
 ```typescript
 // Replaces 1 + (5 × N) API calls with single GraphQL query
-const result = await client.request<GetIssuesQuery>(
-  GetIssuesDocument,
-  { first: limit, orderBy: "updatedAt" }
-);
+const result = await client.request<GetIssuesQuery>(GetIssuesDocument, {
+  first: limit,
+  orderBy: "updatedAt",
+});
 ```
 
 **Typed Operations**
